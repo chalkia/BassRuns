@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Μπάσα περάσματα κιθάρας</title>
+<meta name="claude:search" content="Εργαλείο εξάσκησης για κιθάρα σε λαϊκούς και παραδοσιακούς ρυθμούς. Διαλέγεις ρυθμό και δύο συγχορδίες, ακούς τη συνοδεία και παίζεις το πέρασμα με τα μπάσα από ταμπλατούρα με ονόματα νοτών. Greek guitar bass run trainer, backing track, tablature, zeibekiko, hasapiko, metronome. Μπορντό σκηνή με κίτρινη νότα-στόχο.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#2a0a16;--soft:#6d4250;--line:#dcbfc7;--wine:#6b1230;--wine2:#861c40;--act:#6b1230;--actink:#fff;--sun:#ffd23f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1d0710;--ink:#fbe9ec;--soft:#d3a7b2;--line:#5a2a3a;--wine:#4a0b20;--wine2:#6b1531;--act:#ffd23f;--actink:#2a0a16}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1d0710;--ink:#fbe9ec;--soft:#d3a7b2;--line:#5a2a3a;--wine:#4a0b20;--wine2:#6b1531;--act:#ffd23f;--actink:#2a0a16}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Commissioner,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;line-height:1.05;margin:0}
+.in{max-width:1180px;margin:auto;padding:0 max(16px,4vw)}
+button,select,input{font:inherit;font-size:16px}
+button,select{min-height:44px;border-radius:8px;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{background:var(--wine);color:#fff;padding:22px 0 26px}
+#stage h1{font-size:clamp(32px,5vw,46px);margin-bottom:14px}
+.pick{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.pick label{display:grid;gap:4px;font-size:14px;color:#ffdbe2}
+.pick select{background:#fff;color:#2a0a16;border:0;padding:0 10px;font-weight:600}
+.pick .rh{flex:1 1 230px}.pick .rh select{width:100%}
+.pair{display:flex;gap:6px}
+.swap{background:var(--wine2);color:#fff;border:1px solid #c46d85;padding:0 14px}
+#bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.bar{padding:12px 12px 10px;border-radius:10px;border:1px solid #a44562}
+.bar.pass{background:var(--wine2);border-color:#e59bb0}
+.bar h2{font-size:24px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.bar h2 small{font:600 14px Commissioner,Arial,sans-serif;color:#ffdbe2}
+.bar.on{border-color:#fff;box-shadow:0 0 0 1px #fff}
+.tab{display:grid;grid-template-columns:30px minmax(0,1fr);margin-top:8px}
+.names{font-size:13px;color:#ffdbe2}.names span{display:block;height:36px;line-height:36px}
+.fret{position:relative;height:108px}
+.fret i{position:absolute;left:0;right:0;height:1px;background:#e59bb0}
+.fret u{position:absolute;top:0;bottom:0;width:1px;background:#a44562}
+.n{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#f4c4cf;color:#4a0b20}
+.pass .n{background:#fff}
+.bar .n.goal{background:var(--sun);width:34px;height:34px;margin:-17px 0 0 -17px}
+.n.hit{box-shadow:0 0 0 4px #ffffff88}
+.head{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fff;display:none}
+.row{position:relative;height:24px;grid-column:2;font-size:15px;font-weight:700}
+.row span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.row .g{color:var(--sun)}
+.cnt{font-size:13px;font-weight:400;color:#ffdbe2;height:20px}
+.cnt b{font-weight:700;color:#fff}
+.str{height:12px}.str span{width:3px;height:9px;background:#f4c4cf;border-radius:2px}
+.hide .pass .n:not(.first),.hide .pass .nm:not(.first){visibility:hidden}
+.play{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+#go{background:var(--sun);color:#2a0a16;border:0;font-weight:700;font-size:18px;padding:0 26px;min-height:52px}
+.tempo{flex:1 1 260px;display:flex;align-items:center;gap:10px}
+.tempo input{flex:1}.tempo output{min-width:7.5em}
+.tempo button{background:var(--wine2);color:#fff;border:1px solid #c46d85;width:44px}
+input[type=range]{accent-color:var(--sun);height:44px;width:100%}
+#rnote{margin:12px 0 0;color:#ffdbe2;font-size:15px}
+#now{min-height:1.5em;margin:10px 0 0;color:#ffdbe2}
+@media(max-width:640px){#bars{grid-template-columns:minmax(0,1fr)}.row .nm{font:700 13px "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;line-height:24px}.bar{padding-inline:8px}.tab{grid-template-columns:24px minmax(0,1fr)}}
+</style>
+<section id="stage"><div class="in">
+<h1>Μπάσα περάσματα</h1>
+<div class="pick">
+ <label class="rh">Ρυθμός<select id="rhythm"></select></label>
+ <label>Από<span class="pair"><select id="aRoot" aria-label="Από: νότα"></select><select id="aType" aria-label="Από: είδος"></select></span></label>
+ <button class="swap" id="swap" aria-label="Αντάλλαξε τις συγχορδίες">⇄</button>
+ <label>Προς<span class="pair"><select id="bRoot" aria-label="Προς: νότα"></select><select id="bType" aria-label="Προς: είδος"></select></span></label>
+ <button class="swap" id="rand">Τυχαίο ζευγάρι</button>
+</div>
+<p id="rnote"></p>
+<div id="bars"></div>
+<div class="play">
+ <button id="go">Παίξε</button>
+ <div class="tempo"><button id="slower" aria-label="Πιο αργά">−</button><input type="range" id="bpm" aria-label="Ταχύτητα"><button id="faster" aria-label="Πιο γρήγορα">+</button><output id="bpmOut" for="bpm"></output></div>
+</div>
+<p id="now" role="status">Οι άσπρες νότες είναι το πέρασμα. Η κίτρινη είναι ο στόχος, η πρώτη της νέας συγχορδίας.</p>
+</div></section>
+
+<style>
+#opts{padding:28px 0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+h3{font-size:24px;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.seg button,.pre button{background:transparent;color:var(--ink);border:1px solid var(--line);padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--act);color:var(--actink);border-color:var(--act);font-weight:600}
+.pre{display:flex;flex-wrap:wrap;gap:6px}
+.mix{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;column-gap:10px}
+#opts input[type=range]{accent-color:var(--act)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--act);flex:none}
+.note{color:var(--soft);font-size:15px;margin:4px 0}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+#why{border-top:1px solid var(--line);padding:28px 0 40px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+#why ol{margin:8px 0;padding-left:1.4em}
+</style>
+<section id="opts"><div class="in cols">
+<div><h3>Πέρασμα</h3>
+ <div class="seg" id="level" role="group" aria-label="Δυσκολία"><button data-v="easy">Μόνο οδηγητική</button><button data-v="full">Ολόκληρο</button></div>
+ <div>Χρώμα κλίμακας</div>
+ <div class="seg" id="flavor" role="group" aria-label="Χρώμα κλίμακας"><button data-v="western">Κλασικό (δυτικό)</button><button data-v="laiko">Λαϊκό (αρμονική μινόρε)</button></div>
+ <p class="note" id="fnote"></p>
+ <label class="chk"><input type="checkbox" id="hideTab">Κρύψε τις νότες του περάσματος</label>
+ <p class="note">Βλέπεις μόνο την πρώτη. Βρες τις υπόλοιπες μόνος σου.</p>
+ <div>Μέτρα σε κάθε συγχορδία πριν το πέρασμα</div>
+ <div class="seg" id="hold" role="group" aria-label="Μέτρα πριν το πέρασμα"><button data-v="1">1</button><button data-v="3">3</button></div>
+</div>
+<div><h3>Τι ακούς</h3>
+ <div class="mix"><label for="vC">Συγχορδία</label><input type="range" id="vC" min="0" max="100"><label for="vB">Μπάσα</label><input type="range" id="vB" min="0" max="100"><label for="vD">Κρουστά</label><input type="range" id="vD" min="0" max="100"></div>
+ <label class="chk"><input type="checkbox" id="muteP">Σώπα στο πέρασμα, το παίζω εγώ</label>
+ <label class="chk"><input type="checkbox" id="muteLead">Σώπα η συγχορδία στην οδηγητική</label>
+ <label class="chk"><input type="checkbox" id="ramp">Λίγο πιο γρήγορα κάθε 4 γύρους</label>
+</div>
+<div><h3>Από την «Ταμπακιέρα»</h3>
+ <div class="pre" id="presets"></div>
+</div>
+</div></section>
+<section id="why"><div class="in two" id="whyBox"></div></section>
+
+<script>
+{
+/* ==== ΜΟΥΣΙΚΗ (καθαρές συναρτήσεις) ==== */
+const BASE=[0,2,4,5,7,9,11], GR=['Ντο','Ρε','Μι','Φα','Σολ','Λα','Σι'], EN='CDEFGAB';
+// [όνομα, γράμμα, αλλοίωση]
+const ROOTS=[['C',0,0],['C#',0,1],['D',1,0],['Eb',2,-1],['E',2,0],['F',3,0],['F#',3,1],['G',4,0],['Ab',5,-1],['A',5,0],['Bb',6,-1],['B',6,0]];
+const TYPES={maj:'ματζόρε',min:'μινόρε',7:'έβδομη'};
+const SCALE={maj:[0,2,4,5,7,9,11],min:[0,2,3,5,7,8,10],7:[0,2,4,5,7,9,10]};
+const HIJAZ=[0,1,4,5,7,8,10]; // 5ος τρόπος αρμονικής μινόρε (δεσπόζουσα -> μινόρε)
+const mod=(a,n)=>((a%n)+n)%n;
+const grName=(l,a)=>GR[l]+(a>0?'#':a<0?'♭':'');
+const rootName=r=>grName(ROOTS[r][1],ROOTS[r][2]);
+const enName=(r,t)=>ROOTS[r][0].replace('b','♭')+(t==='min'?'m':t==='7'?'7':'');
+function spell(pitch,letter){
+  const pc=mod(pitch,12); let l=mod(letter,7), a=mod(pc-BASE[l]+6,12)-6;
+  if(Math.abs(a)>1||(a&&BASE.includes(pc))) return rootName(pc); // όχι Μι#, Ντο♭, διπλές διέσεις
+  return grName(l,a);
+}
+const place=p=>p>=50?[0,p-50]:p>=45?[1,p-45]:[2,p-40]; // [χορδή Ρε/Λα/Μι, τάστο]
+const fifthOf=p=>p-5>=40?p-5:p+7;
+const canGo=(a,b)=>{const u=mod(b.r-a.r,12);return{up:u<=7,down:12-u<=7,u}};
+function pitches(a,b,dir){
+  let best=null;
+  for(let s=40;s<=58;s++) if(mod(s,12)===a.r) for(let t=40;t<=58;t++) if(mod(t,12)===b.r){
+    const d=t-s; if(!d||Math.abs(d)>7||(dir==='up'&&d<0)||(dir==='down'&&d>0)) continue;
+    const c=Math.abs(d)*100+s+t; if(!best||c<best.c) best={s,t,c};
+  }
+  return best;
+}
+/* n = πόσες νότες χωράνε στο πέρασμα, μαζί με την πρώτη */
+function walk(a,b,n,dir='auto',flavor='laiko'){
+  const {s,t}=pitches(a,b,dir), up=t>s, La=ROOTS[a.r][1], Lb=ROOTS[b.r][1];
+  const first={p:s,name:rootName(a.r),role:'πρώτη'};
+  let lead, mid=[];
+  const isDomToMin=flavor==='laiko'&&a.t!=='min'&&b.t==='min'&&mod(b.r-a.r,12)===5;
+  const scUp=isDomToMin?HIJAZ:SCALE[a.t];
+  const inScale=p=>SCALE[a.t].includes(mod(p-a.r,12));
+  if(up){
+    lead={p:t-1,name:spell(t-1,Lb-1),role:'προσαγωγέας, ένα τάστο κάτω από τον στόχο'};
+    for(let p=s+1;p<t-1;p++){const i=scUp.indexOf(mod(p-a.r,12)); if(i>0) mid.push({p,name:spell(p,La+i),role:isDomToMin?'σκαλί '+(i+1)+' της λαϊκής κλίμακας (χιτζάζ)':'σκαλί '+(i+1)+' της κλίμακας'});}
+  }else{
+    let p=(b.t==='min'||!inScale(t+1))?t+2:t+1; if(p>=s) p=t+1;
+    lead={p,name:spell(p,Lb+1),role:p-t===1?'ένα τάστο πάνω από τον στόχο':'δύο τάστα πάνω από τον στόχο'};
+    const own=b.t==='min', q=own?b:a, L=own?Lb:La; // προς μινόρε κατεβαίνεις στη δική της κλίμακα
+    for(let x=s-1;x>p;x--){const i=SCALE[q.t].indexOf(mod(x-q.r,12)); if(i>=0) mid.push({p:x,name:spell(x,L+i),role:'σκαλί προς τα κάτω'});}
+  }
+  if(lead.p===s) lead={...first,role:'πρώτη, είναι ήδη δίπλα στον στόχο'};
+  const room=Math.min(2,Math.max(0,n-2)); mid=room?mid.slice(-room):[]; // το slice(-0) θα κρατούσε όλα τα σκαλιά
+  const k=n-2-mid.length, f=fifthOf(s), pads=[];
+  // η τελευταία πριν τα σκαλιά είναι πάντα η πρώτη: με πέμπτη έβγαινε πήδημα Σι → Φα στο ζεϊμπέκικο
+  for(let i=0;i<k;i++) pads.push(k>1&&i%2===0&&i<k-1?{p:f,name:spell(f,La+4),role:'πέμπτη'}:{...first,role:'πρώτη ξανά'});
+  const notes=[first,...pads,...mid,lead];
+  return{s,t,up,notes};
+}
+/* slots: υποδιαιρέσεις μέτρου. per: πόσες κάνουν έναν χρόνο. groups: ομάδες σε υποδιαιρέσεις */
+const RH=[
+ {id:'hasapiko',n:'Χασάπικο αργό, 4/4',slots:8,per:2,groups:[4,4],bass:[0,4],chord:[2,6],walk:[0,2,4,6],bpm:[50,72,130],s:'Μπάσο στο 1 και στο 3, συγχορδία στο 2 και στο 4.'},
+ {id:'serviko',n:'Χασαποσέρβικο, 2/4',slots:4,per:2,groups:[2,2],bass:[0,2],chord:[1,3],walk:[0,1,2,3],bpm:[40,64,150],s:'Γρήγορη εναλλαγή μπάσο, συγχορδία. Ξεκίνα πολύ αργά.'},
+ {id:'zeibekiko',n:'Ζεϊμπέκικο, 9/4 (2+2+2+3)',slots:18,per:2,groups:[4,4,4,6],bass:[0,4,8,12],chord:[2,3,6,7,10,11,14,16],walk:[0,4,8,12,14,16],bpm:[40,62,110],s:'Εννιά αργοί χρόνοι. Το πέρασμα ζει στους τρεις τελευταίους: 7, 8, 9.'},
+ {id:'aptaliko',n:'Απτάλικο, 9/8 (3+2+2+2)',slots:9,per:1,groups:[3,2,2,2],bass:[0,3,5,7],chord:[1,2,4,6,8],walk:[0,3,5,7],bpm:[80,140,280],s:'Η μεγάλη ομάδα, το τριάρι, είναι στην αρχή.'},
+ {id:'karsilamas',n:'Καρσιλαμάς, 9/8 (2+2+2+3)',slots:9,per:1,groups:[2,2,2,3],bass:[0,2,4,6],chord:[1,3,5,7,8],walk:[0,2,4,6],bpm:[80,150,320],s:'Μία νότα σε κάθε ομάδα. Η οδηγητική κρατάει λίγο παραπάνω.'},
+ {id:'tsifteteli',n:'Τσιφτετέλι, 4/4',slots:8,per:2,groups:[4,4],bass:[0,4],chord:[1,3,6],walk:[0,2,4,6],bpm:[50,80,140],s:'Η συγχορδία πέφτει ανάμεσα στα μπάσα. Κράτα το πέρασμα ίσιο από κάτω.'},
+ {id:'syrtos',n:'Συρτός και μπάλος, 2/4 (3+3+2)',slots:8,per:2,groups:[3,3,2],bass:[0,3,6],chord:[2,5,7],walk:[0,3,6],bpm:[50,80,170],s:'Τρεις νότες σε άνισες αποστάσεις: μακριά, μακριά, κοντά.'},
+ {id:'kalamatianos',n:'Καλαματιανός, 7/8 (3+2+2)',slots:7,per:1,groups:[3,2,2],bass:[0,3,5],chord:[2,4,6],walk:[0,3,5],bpm:[80,150,320],s:'Χωράνε μόνο τρεις νότες: πρώτη, σκαλί, οδηγητική.'},
+ {id:'tsamikos',n:'Τσάμικος, 3/4',slots:6,per:2,groups:[2,2,2],bass:[0],chord:[2,4,5],walk:[0,2,4],bpm:[50,84,150],s:'Τρεις αργοί χρόνοι, μία νότα στον καθένα.'},
+ {id:'baiduska',n:'Μπαϊντούσκα, 5/8 (2+3)',slots:5,per:1,groups:[2,3],bass:[0,2],chord:[1,3,4],walk:[0,2,4],bpm:[80,140,320],s:'Κοντό βήμα, μακρύ βήμα.'}
+];
+const bassAt=(R,p,name,l)=>R.bass.map((at,i)=>{const f=fifthOf(p);return i%2?{at,p:f,name:spell(f,l+4)}:{at,p,name}});
+function passage(R,a,b,level,dir,flavor='laiko'){
+  if(level==='full'){const w=walk(a,b,R.walk.length,dir,flavor);return{...w,ev:w.notes.map((n,i)=>({...n,at:R.walk[i]}))}}
+  const w=walk(a,b,2,dir,flavor), at=R.walk.at(-1);
+  const pre=bassAt(R,w.s,rootName(a.r),ROOTS[a.r][1]).filter(e=>e.at<at).map((e,i)=>({...e,role:i%2?'πέμπτη':'πρώτη'}));
+  return{...w,ev:[...pre,{...w.notes[1],at}]};
+}
+function voicing(c){const iv={maj:[0,4,7],min:[0,3,7],7:[0,4,7,10]}[c.t],o=[];for(let p=55;p<=68&&o.length<4;p++)if(iv.includes(mod(p-c.r,12)))o.push(p);return o}
+function buildScore(st){
+  const R=RH.find(r=>r.id===st.rhythm), P1=passage(R,st.a,st.b,st.level,st.d1,st.flavor), P2=passage(R,st.b,st.a,st.level,st.d2,st.flavor);
+  const groove=(c,p,times)=>({kind:'groove',c,times,ev:bassAt(R,p,rootName(c.r),ROOTS[c.r][1])});
+  return{R,P1,P2,bars:[groove(st.a,P2.t,st.hold),{kind:'pass',c:st.a,to:st.b,times:1,ev:P1.ev},groove(st.b,P1.t,st.hold),{kind:'pass',c:st.b,to:st.a,times:1,ev:P2.ev}]};
+}
+/* ==== ΤΕΛΟΣ ΜΟΥΣΙΚΗΣ ==== */
+
+const $=id=>{const e=document.getElementById(id);if(!e)throw new Error('Λείπει το στοιχείο #'+id);return e};
+const KEY='mpasa-perasmata-1';
+let st={rhythm:'hasapiko',a:{r:4,t:'maj'},b:{r:9,t:'min'},level:'full',flavor:'laiko',hold:1,d1:'auto',d2:'auto',bpm:{},vC:65,vB:80,vD:40,muteP:false,muteLead:true,ramp:false,hideTab:false};
+const okChord=c=>c&&Number.isInteger(c.r)&&c.r>=0&&c.r<12&&Object.hasOwn(TYPES,c.t);
+function restore(o){
+  if(!o||typeof o!=='object')return;
+  const n={...st,...o};
+  if(!RH.some(r=>r.id===n.rhythm)||!okChord(n.a)||!okChord(n.b)||n.a.r===n.b.r)return;
+  for(const [k,x,y] of [['d1',n.a,n.b],['d2',n.b,n.a]]){const g=canGo(x,y);if(n[k]!=='auto'&&!g[n[k]])n[k]='auto'}
+  if(n.hold!==3)n.hold=1; if(n.level!=='easy')n.level='full'; if(n.flavor!=='western')n.flavor='laiko'; if(typeof n.muteLead!=='boolean')n.muteLead=true; if(!n.bpm||typeof n.bpm!=='object')n.bpm={};
+  st=n;
+}
+let storeOk=true;
+const save=()=>{if(!storeOk)return;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){storeOk=false;console.warn('Οι ρυθμίσεις δεν αποθηκεύονται σε αυτόν τον browser',e)}};
+
+let score, cells=[];
+const rh=()=>RH.find(r=>r.id===st.rhythm);
+const bpm=()=>{const [lo,mid,hi]=rh().bpm,v=st.bpm[st.rhythm];return Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):mid};
+const pct=(at,R)=>(at+.5)/R.slots*100+'%';
+
+/* Πού σωπαίνει η συγχορδία στο πέρασμα: από την οδηγητική και μετά, και όπου το μπάσο πατάει
+   ένα τάστο πάνω από την πρώτη της συγχορδίας (Φα πάνω σε E), που χτυπούσε στο ζεϊμπέκικο και στον τσάμικο */
+const leadOf=b=>b.ev[b.ev.length-1].at;
+const chordOff=(b,s)=>st.muteLead&&b.kind==='pass'&&(s>=leadOf(b)||b.ev.some(e=>e.at===s&&mod(e.p-b.c.r,12)===1));
+function barHTML(b,i){
+  const R=score.R, starts=[];let x=0;for(const g of R.groups){starts.push(x);x+=g}
+  const goal=b.kind==='groove', nm=enName(b.c.r,b.c.t);
+  const dots=b.ev.map((e,j)=>{const [s,f]=place(e.p);return `<span class="n ${j?'':'first'} ${goal&&!j?'goal':''}" data-at="${e.at}" style="left:${pct(e.at,R)};top:${18+s*36}px">${f}</span>`}).join('');
+  const names=b.ev.map((e,j)=>`<span class="nm ${j?'':'first'} ${goal&&!j?'g':''}" style="left:${pct(e.at,R)}">${e.name}</span>`).join('');
+  const cnt=Array.from({length:R.slots},(_,s)=>`<span style="left:${pct(s,R)}">${s%R.per?'·':starts.includes(s)?`<b>${s/R.per+1}</b>`:s/R.per+1}</span>`).join('');
+  return `<article class="bar ${b.kind}"><h2>${nm}${b.kind==='pass'?' → '+enName(b.to.r,b.to.t):''}<small>${b.kind==='pass'?'πέρασμα':b.times>1?b.times+' φορές':'συνοδεία'}</small></h2>
+  <div class="tab"><div class="names"><span>Ρε</span><span>Λα</span><span>Μι</span></div><div class="fret">${[0,1,2].map(s=>`<i style="top:${18+s*36}px"></i>`).join('')}${starts.slice(1).map(s=>`<u style="left:${s/R.slots*100}%"></u>`).join('')}${dots}<span class="head"></span></div>
+  <div class="row">${names}</div><div class="row cnt">${cnt}</div><div class="row str" title="Χτύπημα συγχορδίας">${R.chord.filter(s=>!chordOff(b,s)).map(s=>`<span style="left:${pct(s,R)}"></span>`).join('')}</div></div></article>`;
+}
+function whyHTML(P,a,b,k){
+  const g=canGo(a,b), D=[['up','Ανεβαίνω',g.up],['down','Κατεβαίνω',g.down]], cur=P.up?'up':'down', off=D.find(d=>!d[2]);
+  return `<div><h3>${enName(a.r,a.t)} → ${enName(b.r,b.t)}</h3><div class="seg" role="group" aria-label="Κατεύθυνση">${D.map(([v,t,ok])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${v===cur}" ${ok?'':'disabled'}>${t}</button>`).join('')}</div>${off?`<p class="note">«${off[1]}» είναι πολύ μακριά για ένα μέτρο.</p>`:''}
+  <ol>${P.ev.map(e=>{const [s,f]=place(e.p);return `<li><strong>${e.name}</strong>, χορδή ${['Ρε','Λα','Μι'][s]}, τάστο ${f}: ${e.role}</li>`}).join('')}<li><strong>${rootName(b.r)}</strong>, χορδή ${['Ρε','Λα','Μι'][place(P.t)[0]]}, τάστο ${place(P.t)[1]}: ο στόχος, στο «ένα»</li></ol></div>`;
+}
+function flavorNote(){
+  const W=buildScore({...st,flavor:'western'}),K=buildScore({...st,flavor:'laiko'}),out=[];
+  for(const [k,a,b] of [['P1',st.a,st.b],['P2',st.b,st.a]]){const i=W[k].ev.findIndex((e,j)=>e.p!==K[k].ev[j].p);if(i>=0)out.push(`${enName(a.r,a.t)} → ${enName(b.r,b.t)}: κλασικό ${W[k].ev[i].name}, λαϊκό ${K[k].ev[i].name}.`)}
+  return out.length?out.join(' '):'Εδώ δεν αλλάζει κάτι. Μετράει στο ολόκληρο πέρασμα, όταν ανεβαίνεις από ματζόρε ή έβδομη στη μινόρε της, όπως E → Am.';
+}
+const PRE=[[4,'maj',9,'min'],[9,'min',2,'min'],[2,'min',9,'min'],[9,'maj',2,'min'],[11,'maj',4,'maj']];
+function draw(){
+  score=buildScore(st);
+  $('bars').innerHTML=score.bars.map(barHTML).join('');
+  $('bars').classList.toggle('hide',st.hideTab);
+  $('whyBox').innerHTML=whyHTML(score.P1,st.a,st.b,'d1')+whyHTML(score.P2,st.b,st.a,'d2');
+  cells=[...$('bars').children].map(el=>({el,head:el.querySelector('.head'),dots:[...el.querySelectorAll('.n')]}));
+  $('rhythm').value=st.rhythm;
+  $('aRoot').value=st.a.r;$('aType').value=st.a.t;$('bRoot').value=st.b.r;$('bType').value=st.b.t;
+  for(const id of ['level','hold','flavor'])for(const b of $(id).children)b.setAttribute('aria-pressed',String(st[id])===b.dataset.v);
+  for(const id of ['vC','vB','vD'])$(id).value=st[id];
+  for(const id of ['muteP','muteLead','ramp','hideTab'])$(id).checked=st[id];
+  $('rnote').textContent=score.R.s+' Το μοτίβο είναι απλοποιημένο, για εξάσκηση.';
+  $('fnote').textContent=flavorNote();
+  drawTempo();save();
+}
+function drawTempo(){const R=rh(),r=$('bpm');r.min=R.bpm[0];r.max=R.bpm[2];r.value=bpm();$('bpmOut').textContent=bpm()+' χρόνοι/λεπτό'}
+function setBpm(v){const R=rh();st.bpm[st.rhythm]=Math.round(Math.min(R.bpm[2],Math.max(R.bpm[0],v)));drawTempo();save()}
+function change(fn){fn();draw();restart()}
+function setChord(k,c){
+  const o=k==='a'?'b':'a';
+  if(c.r===st[o].r)st[o]=st[k].r===c.r?{r:mod(c.r+5,12),t:st[o].t}:st[k]; // ίδια νότα και στα δύο: ανταλλάσσονται
+  st[k]=c;st.d1=st.d2='auto';
+}
+
+/* ==== ΗΧΟΣ ==== */
+let ac=null,buses=null,noise=null,timer=0,pos=null,queue=[],loops=0,live=[];
+const cache=new Map(), hz=p=>440*2**((p-69)/12);
+function pluck(p,bright){ // Karplus-Strong
+  const k=p+'/'+bright; if(cache.has(k))return cache.get(k);
+  const sr=ac.sampleRate,N=Math.round(sr/hz(p)-.5),len=Math.floor(sr*2.2),buf=ac.createBuffer(1,len,sr),d=buf.getChannelData(0),r=new Float32Array(N);
+  let l=0,m=0;for(let i=0;i<N;i++){l+=((Math.random()*2-1)-l)*bright;r[i]=l;m+=l/N}
+  let mx=0;for(let i=0;i<N;i++){r[i]-=m;mx=Math.max(mx,Math.abs(r[i]))}
+  for(let i=0,j=0;i<len;i++){const n=(j+1)%N,v=r[j];d[i]=v/mx*Math.min(1,(len-i)/2000);r[j]=(v+r[n])*.4985;j=n}
+  const o={buf,rate:hz(p)*(N+.5)/sr};cache.set(k,o);return o;
+}
+function out(node,bus,t,g,dur){
+  const v=ac.createGain();v.gain.setValueAtTime(g,t);v.gain.setValueAtTime(g,t+dur);v.gain.exponentialRampToValueAtTime(.0008,t+dur+.09);
+  node.connect(v).connect(bus);node.start(t);node.stop(t+dur+.1);live.push(node);node.onended=()=>{live=live.filter(x=>x!==node);v.disconnect()};
+}
+function string(p,t,g,dur,bus,bright){const w=pluck(p,bright),n=ac.createBufferSource();n.buffer=w.buf;n.playbackRate.value=w.rate;out(n,bus,t,g,dur)}
+function drum(t,deep,g){
+  if(deep){const o=ac.createOscillator();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(62,t+.09);out(o,buses.vD,t,g,.09)}
+  else{const n=ac.createBufferSource(),f=ac.createBiquadFilter();n.buffer=noise;f.type='bandpass';f.frequency.value=2600;n.connect(f);const v=ac.createGain();v.gain.setValueAtTime(g*.6,t);v.gain.exponentialRampToValueAtTime(.0008,t+.05);f.connect(v).connect(buses.vD);n.start(t);n.stop(t+.06)}
+}
+const mix=()=>{if(buses)for(const k of ['vC','vB','vD'])buses[k].gain.setTargetAtTime((st[k]/100)**1.5,ac.currentTime,.02)};
+function initAudio(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  const c=ac.createDynamicsCompressor();c.connect(ac.destination);buses={};
+  for(const k of ['vC','vB','vD']){buses[k]=ac.createGain();buses[k].connect(c)}
+  noise=ac.createBuffer(1,4000,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+const slotDur=()=>60/bpm()/rh().per;
+function step(){
+  const R=score.R,b=score.bars[pos.bar],s=pos.slot,t=pos.t,D=slotDur();
+  let x=0;const starts=R.groups.map(g=>(x+=g)-g);
+  if(pos.count){ // ένα μέτρο μέτρημα πριν ξεκινήσει
+    if(s%R.per===0)drum(t,s===0,.9);
+  }else{
+    if(starts.includes(s))drum(t,s===0||starts.indexOf(s)%2===0,s?.45:.8);else if(R.chord.includes(s))drum(t,false,.35);
+    if(R.chord.includes(s)&&!chordOff(b,s)){const nx=[...R.chord,...R.bass,...(st.muteLead&&b.kind==='pass'?[leadOf(b)]:[]),R.slots].filter(q=>q>s).sort((a,b)=>a-b)[0];voicing(b.c).forEach((p,i)=>string(p,t+i*.009,.3,Math.min(.55,(nx-s)*D*.85),buses.vC,.55))}
+    const i=b.ev.findIndex(e=>e.at===s);
+    if(i>=0&&!(st.muteP&&b.kind==='pass')){const e=b.ev[i],nx=b.ev[i+1]?.at??R.slots;string(e.p,t,.85,Math.min(1.9,(nx-s)*D*.95),buses.vB,.3)}
+  }
+  queue.push({t,d:D,bar:pos.bar,slot:s,count:pos.count,n:s/R.per+1,whole:s%R.per===0});
+  pos.t+=D;
+  if(++pos.slot>=R.slots){
+    pos.slot=0;
+    if(pos.count)pos.count=false;
+    else if(++pos.rep>=b.times){pos.rep=0;pos.bar=(pos.bar+1)%4;if(!pos.bar&&++loops%4===0&&st.ramp)setBpm(bpm()*1.05+.5)}
+  }
+}
+function pump(){
+  if(pos.t<ac.currentTime-.3)pos.t=ac.currentTime+.05; // η καρτέλα κοιμήθηκε: μην παίξεις μαζεμένα όσα χάθηκαν
+  while(pos.t<ac.currentTime+.14)step();
+}
+function restart(){if(!timer)return;for(const n of live){try{n.stop()}catch(e){console.warn(e)}}queue=[];loops=0;pos={bar:0,slot:0,rep:0,count:true,t:ac.currentTime+.12}}
+function clearMarks(){for(const c of cells){c.el.classList.remove('on');c.head.style.display='none';c.dots.forEach(d=>d.classList.remove('hit'))}}
+const IDLE=$('now').textContent;
+let cur=null;
+function frame(){
+  if(!timer)return;
+  const lag=(ac.outputLatency||0),now=ac.currentTime-lag;
+  while(queue.length&&queue[0].t<=now){
+    cur=queue.shift();
+    if(cur.count){clearMarks();if(cur.whole)$('now').textContent='Μέτρα: '+cur.n}
+    else{
+      cells.forEach((c,i)=>{const on=i===cur.bar;c.el.classList.toggle('on',on);c.head.style.display=on?'block':'none';c.dots.forEach(d=>{if(!on)d.classList.remove('hit');else if(cur.slot===0||+d.dataset.at<=cur.slot)d.classList.toggle('hit',+d.dataset.at===cur.slot)})});
+      if(cur.slot===0){const b=score.bars[cur.bar];$('now').textContent=b.kind==='pass'?'Τώρα το πέρασμα προς '+enName(b.to.r,b.to.t):'Συνοδεία σε '+enName(b.c.r,b.c.t)}
+    }
+  }
+  if(cur&&!cur.count)cells[cur.bar].head.style.left=Math.min(100,(cur.slot+.5+Math.min(1,(now-cur.t)/cur.d))/score.R.slots*100)+'%';
+  requestAnimationFrame(frame);
+}
+async function toggle(){
+  if(timer){clearInterval(timer);timer=0;for(const n of live){try{n.stop()}catch(e){console.warn(e)}}queue=[];cur=null;clearMarks();$('go').textContent='Παίξε';$('now').textContent=IDLE;return}
+  try{if(!ac)initAudio();mix();await ac.resume()}catch(e){console.error(e);$('now').textContent='Ο ήχος δεν ξεκίνησε. Πάτα ξανά «Παίξε».';return}
+  if(timer)return;
+  timer=setInterval(pump,25);restart();$('go').textContent='Σταμάτα';requestAnimationFrame(frame);
+}
+
+/* ==== ΧΕΙΡΙΣΤΗΡΙΑ ==== */
+$('rhythm').innerHTML=RH.map(r=>`<option value="${r.id}">${r.n}</option>`).join('');
+for(const k of ['a','b']){
+  $(k+'Root').innerHTML=ROOTS.map((r,i)=>`<option value="${i}">${rootName(i)} (${r[0].replace('b','♭')})</option>`).join('');
+  $(k+'Type').innerHTML=['maj','min','7'].map(v=>`<option value="${v}">${TYPES[v]}</option>`).join('');
+  for(const s of ['Root','Type'])$(k+s).onchange=()=>change(()=>setChord(k,{r:+$(k+'Root').value,t:$(k+'Type').value}));
+}
+$('presets').innerHTML=PRE.map((p,i)=>`<button data-i="${i}">${enName(p[0],p[1])} → ${enName(p[2],p[3])}</button>`).join('');
+$('presets').onclick=e=>{const b=e.target.closest('button');if(b)change(()=>{const p=PRE[b.dataset.i];st.a={r:p[0],t:p[1]};st.b={r:p[2],t:p[3]};st.d1=st.d2='auto'})};
+$('rhythm').onchange=e=>change(()=>{st.rhythm=e.target.value});
+$('swap').onclick=()=>change(()=>{[st.a,st.b]=[st.b,st.a];[st.d1,st.d2]=[st.d2,st.d1]});
+$('rand').onclick=()=>change(()=>{ // συνηθισμένες αλλαγές σε μινόρε τόνους που βολεύουν στην κιθάρα
+  const T=[9,2,4,7],prev=JSON.stringify([st.a,st.b]);
+  do{const k=T[Math.floor(Math.random()*4)],i={r:k,t:'min'},iv={r:mod(k+5,12),t:'min'},v={r:mod(k+7,12),t:Math.random()<.5?'maj':'7'},J=[[v,i],[i,iv],[iv,i],[i,v],[iv,v]];[st.a,st.b]=J[Math.floor(Math.random()*5)]}while(JSON.stringify([st.a,st.b])===prev);
+  st.d1=st.d2='auto'});
+$('level').onclick=e=>{const v=e.target.dataset.v;if(v)change(()=>{st.level=v})};
+$('flavor').onclick=e=>{const v=e.target.dataset.v;if(v){change(()=>{st.flavor=v})}};
+$('hold').onclick=e=>{const v=e.target.dataset.v;if(v)change(()=>{st.hold=+v})};
+$('whyBox').onclick=e=>{const {k,v}=e.target.dataset;if(k)change(()=>{st[k]=v})};
+$('hideTab').onchange=e=>{st.hideTab=e.target.checked;$('bars').classList.toggle('hide',st.hideTab);save()};
+for(const id of ['muteP','ramp'])$(id).onchange=e=>{st[id]=e.target.checked;save()};
+$('muteLead').onchange=e=>{st.muteLead=e.target.checked;draw()};
+for(const id of ['vC','vB','vD'])$(id).oninput=e=>{st[id]=+e.target.value;mix();save()};
+$('bpm').oninput=e=>setBpm(+e.target.value);
+$('slower').onclick=()=>setBpm(bpm()-4);$('faster').onclick=()=>setBpm(bpm()+4);
+$('go').onclick=toggle;
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,select,input')){e.preventDefault();toggle()}});
+try{restore(JSON.parse(localStorage.getItem(KEY)))}catch(e){console.warn('Δεν διαβάστηκαν οι ρυθμίσεις',e)}
+draw();
+window.claude?.hot?.snapshot(()=>st);
+window.claude?.hot?.ready?.(d=>{if(d&&d.rhythm){restore(d);draw()}});
+}
+</script>
+</body>
+</html>
